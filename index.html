@@ -302,7 +302,7 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
+   <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="section-title">
             <h2>Contact <span>Me</span></h2>
@@ -357,11 +357,128 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>&copy; 2026 Tasin. All Rights Reserved.</p>
-        <p class="footer-quote">"Knowledge should be shared, not used as a tool to insult others."</p>
+    <!-- ================= FOOTER START ================= -->
+    <footer class="main-footer">
+        <!-- Glowing Logo -->
+        <div class="footer-logo">LunarLumos</div>
+
+        <!-- Social Icons -->
+        <div class="footer-links">
+            <a href="https://facebook.com/zahid.binazam" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://instagram.com/onlyfor_tasin" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="mailto:tasinbinazam@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://github.com/zahidbinazam" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+
+        <!-- Live Traffic Counter -->
+        <div class="visitor-stats">
+            <span class="stats-label">LIVE TRAFFIC:</span>
+            <img id="visitor-badge" src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fyourwebsite.com&count_bg=%23007bff&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=Profile+views&edge_flat=false" alt="Visitor Count">
+        </div>
+
+        <!-- Copyright Text (তোমার নিজের দেওয়া টেক্সট) -->
+        <p class="copyright">&copy; 2026 Tasin. All Rights Reserved.</p>
+        <p class="copyright" style="font-size: 0.8rem; margin-top: 10px; font-style: italic;">"Knowledge should be shared, not used as a tool to insult others."</p>
     </footer>
+
+    <!-- Footer Custom CSS -->
+    <style>
+        /* মেইন ফুটার স্টাইল */
+        .main-footer {
+            background-color: #0a0a0a;
+            padding: 60px 20px;
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+            color: #fff;
+            border-top: 1px solid #1a1a1a;
+            position: relative;
+        }
+
+        /* গ্লোয়িং লোগো স্টাইল */
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.8), 
+                         0 0 20px rgba(0, 255, 136, 0.6), 
+                         0 0 40px rgba(0, 255, 136, 0.4);
+        }
+
+        /* সোশ্যাল আইকন স্টাইল */
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 35px;
+            font-size: 1.6rem;
+        }
+
+        .footer-links a {
+            color: #888;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #007bff;
+            transform: translateY(-5px);
+        }
+
+        /* ভিজিটর কাউন্টার স্টাইল */
+        .visitor-stats {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            border: 1px solid #2a2a2a;
+        }
+
+        .stats-label {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        #visitor-badge {
+            height: 24px;
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        /* কপিরাইট টেক্সট */
+        .copyright {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+    </style>
+
+    <!-- Footer Fade-in Script -->
+    <script>
+        window.addEventListener('load', function() {
+            const badge = document.getElementById('visitor-badge');
+            if (badge) {
+                if (badge.complete) {
+                    badge.style.opacity = '1';
+                } else {
+                    badge.onload = function() {
+                        badge.style.opacity = '1';
+                    };
+                }
+            }
+        });
+    </script>
+    <!-- ================= FOOTER END ================= -->
 
     <!-- Custom Script File -->
     <script src="script.js"></script>
