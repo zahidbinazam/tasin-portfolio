@@ -302,7 +302,7 @@
         </div>
     </section>
 
-   <!-- Contact Section -->
+<!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="section-title">
             <h2>Contact <span>Me</span></h2>
@@ -342,8 +342,8 @@
                 </div>
             </div>
 
-            <!-- Contact Form -->
-            <form action="https://api.web3forms.com/submit" method="POST">
+            <!-- Contact Form (Updated with AJAX) -->
+            <form id="contact-form">
                 <input type="hidden" name="access_key" value="eec1504f-020d-46c8-8721-00635887a847">
                 <input type="hidden" name="subject" value="New Message From Portfolio">
                 <input type="hidden" name="from_name" value="Tasin Portfolio">
@@ -352,7 +352,9 @@
                 <input type="email" name="email" placeholder="Your Email" required>
                 <textarea name="message" rows="6" placeholder="Feel free to share your thoughts or questions..." required></textarea>
 
-                <button type="submit">Send Message</button>
+                <button type="submit" id="submit-btn">Send Message</button>
+                <!-- মেসেজ দেখানোর জায়গা -->
+                <p id="form-status" style="margin-top: 15px; font-weight: bold; font-size: 14px;"></p>
             </form>
         </div>
     </section>
@@ -479,6 +481,48 @@
         });
     </script>
     <!-- ================= FOOTER END ================= -->
+
+    <!-- Contact Form AJAX Script -->
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // পেজ রিলোড হওয়া বন্ধ করে
+
+            const form = e.target;
+            const btn = document.getElementById('submit-btn');
+            const status = document.getElementById('form-status');
+            const formData = new FormData(form);
+
+            // বাটন ডিজেবল করা এবং লোডিং টেক্সট দেখানো
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+            status.textContent = ''; 
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            })
+            .then(async (response) => {
+                let json = await response.json();
+                if (response.status == 200) {
+                    status.style.color = '#00ff88'; // সবুজ রঙ (সফল)
+                    status.textContent = 'Success! Your message has been sent.';
+                    form.reset(); // ফর্ম খালি করে দেয়
+                } else {
+                    status.style.color = '#ff4444'; // লাল রঙ (এরর)
+                    // Web3Forms থেকে আসা আসল এরর মেসেজ দেখাবে
+                    status.textContent = json.message || 'Something went wrong! Check access key.';
+                }
+            })
+            .catch(error => {
+                status.style.color = '#ff4444';
+                status.textContent = 'Network Error! Please try again.';
+            })
+            .finally(() => {
+                btn.textContent = 'Send Message';
+                btn.disabled = false;
+            });
+        });
+    </script>
 
     <!-- Custom Script File -->
     <script src="script.js"></script>
